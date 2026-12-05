@@ -1,4 +1,4 @@
-import { Guild, Starboard } from '@prisma/client';
+import { Guild, Starboard } from '../../generated/prisma/client.js';
 import { ApplicationCommandOptionType, EmbedBuilder, GuildBasedChannel, Role } from 'discord.js';
 import { Chizuru } from '../../interfaces/index.js';
 import { prisma } from '../../services/index.js';

@@ -1,4 +1,4 @@
-import { Channel, StreamPlatform, Prisma } from '@prisma/client';
+import { Channel, StreamPlatform, Prisma } from '../../generated/prisma/client.js';
 import { ApplicationCommandOptionType, EmbedBuilder, GuildTextBasedChannel } from 'discord.js';
 import { Chizuru } from '../../interfaces/index.js';
 import { prisma } from '../../services/index.js';

@@ -1,4 +1,4 @@
-import { Streamer } from '@prisma/client';
+import { Streamer } from '../generated/prisma/client.js';
 import { EmbedBuilder, TextChannel } from 'discord.js';
 import { Logger } from 'winston';
 import type { Chizuru } from '../interfaces/index.js';

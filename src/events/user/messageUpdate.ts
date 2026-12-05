@@ -1,4 +1,4 @@
-import { Guild } from '@prisma/client';
+import { Guild } from '../../generated/prisma/client.js';
 import { Events, Message } from 'discord.js';
 import { prisma } from '../../services/index.js';
 import { Bot } from '../../structures/bot.js';

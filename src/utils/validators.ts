@@ -6,9 +6,9 @@ import {
     NewsChannel,
     TextChannel,
 } from 'discord.js';
-import { prisma } from '../services';
-import { Bot } from '../structures/bot';
-import { replyMessage } from './messages';
+import { prisma } from '../services/index.js';
+import { Bot } from '../structures/bot.js';
+import { replyMessage } from './messages.js';
 
 // check to see if the user is in a voice channel when executing a command, replies if not
 export async function inVoiceChannel(

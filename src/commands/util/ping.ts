@@ -1,6 +1,6 @@
-import { Chizuru } from '../../interfaces';
-import { Command } from '../../structures/command';
-import { replyMessage } from '../../utils';
+import { Chizuru } from '../../interfaces/index.js';
+import { Command } from '../../structures/command.js';
+import { replyMessage } from '../../utils/index.js';
 
 export default new Command({
     name: 'ping',

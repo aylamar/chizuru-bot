@@ -1,10 +1,10 @@
-import { Starboard } from '@prisma/client';
+import { Starboard } from '../../generated/prisma/client.js';
 import { ApplicationCommandOptionType, Channel, ChatInputCommandInteraction, EmbedBuilder } from 'discord.js';
-import { Chizuru } from '../../interfaces';
-import { prisma } from '../../services';
-import { Bot } from '../../structures/bot';
-import { Command } from '../../structures/command';
-import { deferReply, generateEmbed, generateErrorEmbed, NoStarboardError, replyEmbed, updateArray } from '../../utils';
+import { Chizuru } from '../../interfaces/index.js';
+import { prisma } from '../../services/index.js';
+import { Bot } from '../../structures/bot.js';
+import { Command } from '../../structures/command.js';
+import { deferReply, generateEmbed, generateErrorEmbed, NoStarboardError, replyEmbed, updateArray } from '../../utils/index.js';
 
 export default new Command({
     name: 'starboard',

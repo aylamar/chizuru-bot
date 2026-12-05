@@ -1,9 +1,9 @@
 import { ApplicationCommandOptionType } from 'discord.js';
-import { Chizuru } from '../../interfaces';
-import { prisma } from '../../services';
-import { Command } from '../../structures/command';
-import { CommandModule } from '@prisma/client';
-import { deferReply, generateEmbed, replyEmbed } from '../../utils';
+import { Chizuru } from '../../interfaces/index.js';
+import { prisma } from '../../services/index.js';
+import { Command } from '../../structures/command.js';
+import { CommandModule } from '../../generated/prisma/client.js';
+import { deferReply, generateEmbed, replyEmbed } from '../../utils/index.js';
 
 export default new Command({
     name: 'module',

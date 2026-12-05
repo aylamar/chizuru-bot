@@ -112,3 +112,6 @@ dist
 
 # TernJS port file
 .tern-port
+
+# Prisma generated client (created by `prisma generate`)
+src/generated/

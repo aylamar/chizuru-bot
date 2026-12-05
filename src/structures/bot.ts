@@ -1,23 +1,58 @@
 import {
+    APIApplication,
     ApplicationCommand,
     ApplicationCommandData,
+    ApplicationFlags,
     ChatInputApplicationCommandData,
     Client,
     Collection,
     GatewayIntentBits,
     Guild,
     GuildResolvable,
+    IntentsBitField,
     Partials,
+    Routes,
 } from 'discord.js';
+import { pathToFileURL } from 'node:url';
 import type { Logger } from 'winston';
-import { Chizuru } from '../interfaces';
-import { getLogger } from '../services';
-import { getFiles } from '../utils';
-import { CommandArgs } from './command';
-import { Event } from './event';
-import { Starboard } from './starboard';
-import { Streams } from './stream';
-import Twitch from './twitch';
+import { Chizuru } from '../interfaces/index.js';
+import { getLogger } from '../services/index.js';
+import { getFiles } from '../utils/index.js';
+import { CommandArgs } from './command.js';
+import { Event } from './event.js';
+import { Starboard } from './starboard.js';
+import { Streams } from './stream.js';
+import Twitch from './twitch.js';
+
+const BASE_INTENTS = [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildVoiceStates,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.GuildMessageReactions,
+    GatewayIntentBits.GuildBans,
+];
+
+// Privileged intents must be enabled per application in the Discord Developer Portal, and logging in
+// with one that isn't enabled fails. They're only requested when the application has them enabled.
+const PRIVILEGED_INTENTS = [
+    {
+        intent: GatewayIntentBits.MessageContent,
+        name: 'Message Content',
+        flags: ApplicationFlags.GatewayMessageContent | ApplicationFlags.GatewayMessageContentLimited,
+        disabledFeatures: [
+            'word and file type filters',
+            'message text and attachments in deleted message logs',
+            'edited message logs',
+            'message text and images on the starboard',
+        ],
+    },
+    {
+        intent: GatewayIntentBits.GuildMembers,
+        name: 'Server Members',
+        flags: ApplicationFlags.GatewayGuildMembers | ApplicationFlags.GatewayGuildMembersLimited,
+        disabledFeatures: ['removing members from a server in the database when they leave'],
+    },
+];
 
 export class Bot extends Client<true> {
     public logger: Logger;
@@ -30,15 +65,10 @@ export class Bot extends Client<true> {
 
     public constructor() {
         super({
-            intents: [
-                GatewayIntentBits.Guilds,
-                GatewayIntentBits.GuildVoiceStates,
-                GatewayIntentBits.GuildMessages,
-                GatewayIntentBits.GuildMessageReactions,
-                GatewayIntentBits.GuildBans,
-                GatewayIntentBits.MessageContent,
-            ],
-            partials: [Partials.Message, Partials.Channel, Partials.Reaction],
+            // privileged intents that aren't enabled for the application are removed in start() before login
+            intents: [...BASE_INTENTS, ...PRIVILEGED_INTENTS.map(p => p.intent)],
+            // GuildMember lets guildMemberRemove fire for members that aren't cached
+            partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.GuildMember],
         });
 
         if (!process.env.TWITCH_CLIENT_ID) throw new Error('Twitch client id is not set');
@@ -66,6 +96,7 @@ export class Bot extends Client<true> {
         this.logger.info('Chizuru Bot is starting up...');
         // run loadEvents and loadCommands in parallel
         await Promise.all([this.loadEvents(), this.loadCommands()]);
+        await this.resolvePrivilegedIntents(process.env.DISCORD_TOKEN);
         await this.login(process.env.DISCORD_TOKEN);
 
         let start = process.hrtime.bigint();
@@ -134,12 +165,49 @@ export class Bot extends Client<true> {
         this.logger.info(`Spent ${(result - start) / BigInt(1000000)}ms deploying admin commands`);
     }
 
+    /**
+     * Drops privileged intents that aren't enabled for this application, so login doesn't fail with
+     * "Used disallowed intents", and logs which features are unavailable without them.
+     */
+    private async resolvePrivilegedIntents(token: string | undefined) {
+        if (!token) return; // login() reports the missing token
+
+        let flags: number;
+        try {
+            this.rest.setToken(token);
+            const application = (await this.rest.get(Routes.currentApplication())) as APIApplication;
+            flags = application.flags;
+        } catch (err) {
+            this.logger.warn(`Unable to check which privileged intents are enabled, requesting all of them: ${err}`, {
+                label: 'bot',
+            });
+            return;
+        }
+
+        const intents = new IntentsBitField(BASE_INTENTS);
+        for (const privileged of PRIVILEGED_INTENTS) {
+            if (flags & privileged.flags) {
+                intents.add(privileged.intent);
+                continue;
+            }
+            this.logger.warn(
+                `The ${privileged.name} privileged intent is not enabled for this application, continuing without it. ` +
+                    `Unavailable: ${privileged.disabledFeatures.join(', ')}. ` +
+                    `Enable it in the Discord Developer Portal under Bot > Privileged Gateway Intents.`,
+                { label: 'bot' },
+            );
+        }
+        // read by the WebSocket manager when login() connects
+        this.options.intents = intents.freeze();
+    }
+
     private async loadEvents() {
         let start = process.hrtime.bigint();
-        const events = await getFiles(`${__dirname}/../events`);
+        const events = await getFiles(`${import.meta.dirname}/../events`);
         let eventCount = 0;
         for (const file of events) {
-            const eventImport: any = await import(file);
+            // ESM import() needs a file:// URL; a bare Windows path (D:\...) is rejected
+            const eventImport: any = await import(pathToFileURL(file).href);
             let event: Event;
             event = eventImport.default as Event;
             this.events.set(event.name, event);
@@ -155,14 +223,19 @@ export class Bot extends Client<true> {
 
     private async loadCommands() {
         let start = process.hrtime.bigint();
-        const commandFiles = await getFiles(`${__dirname}/../commands`);
+        const commandFiles = await getFiles(`${import.meta.dirname}/../commands`);
         let commandCount = 0;
         for (const file of commandFiles) {
             // skip sub commands
             if (file.includes('subCommand')) continue;
 
-            const commandImport: any = await import(file);
-            const command: CommandArgs = commandImport.default;
+            const commandImport: any = await import(pathToFileURL(file).href);
+            const command: CommandArgs | undefined = commandImport.default;
+            // skip files without a default-exported command (e.g. fully commented-out commands)
+            if (!command?.name) {
+                this.logger.debug(`Skipping ${file}, no command exported`);
+                continue;
+            }
             this.commands.set(command.name, command);
             this.logger.debug(`Loaded command /${command.name}`);
             commandCount++;

@@ -1,5 +1,5 @@
 import { ClientEvents } from 'discord.js';
-import { Bot } from './bot';
+import { Bot } from './bot.js';
 
 export class Event implements EventArgs {
     name: keyof ClientEvents;

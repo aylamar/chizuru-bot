@@ -1,10 +1,13 @@
 import type { MangaEntry, MediaSearchEntry } from 'anilist-node';
-import anilist from 'anilist-node';
+import anilistModule from 'anilist-node';
 import { ApplicationCommandOptionType } from 'discord.js';
-import { Chizuru } from '../../interfaces';
-import { Command } from '../../structures/command';
-import { anilistExists, anilistIsAdult, deferReply, generateAnilistEmbed, replyEmbed } from '../../utils';
+import { Chizuru } from '../../interfaces/index.js';
+import { Command } from '../../structures/command.js';
+import { anilistExists, anilistIsAdult, deferReply, generateAnilistEmbed, replyEmbed } from '../../utils/index.js';
 
+// anilist-node is CommonJS (module.exports = AniList) but its types declare a default export,
+// so under NodeNext the default import is typed as the module namespace rather than the class.
+const anilist = anilistModule as unknown as typeof anilistModule.default;
 const Anilist = new anilist();
 
 export default new Command({

@@ -1,5 +1,5 @@
-export { ApiConnectionError, LocateStreamerError, NonTextChannelError, NoStarboardError } from './errors';
-export { getFiles } from './files';
+export { ApiConnectionError, LocateStreamerError, NonTextChannelError, NoStarboardError } from './errors.js';
+export { getFiles } from './files.js';
 export {
     deferReply,
     generateEmbed,
@@ -9,7 +9,7 @@ export {
     sendEmbed,
     sendEmbedToChannelArr,
     replyPages,
-} from './messages';
-export { inVoiceChannel, inMusicCommandChannel } from './validators';
-export { updateArray } from './misc';
-export { anilistExists, anilistIsAdult, generateAnilistEmbed } from './anilist';
+} from './messages.js';
+export { inVoiceChannel, inMusicCommandChannel } from './validators.js';
+export { updateArray } from './misc.js';
+export { anilistExists, anilistIsAdult, generateAnilistEmbed } from './anilist.js';

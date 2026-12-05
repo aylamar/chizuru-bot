@@ -1,7 +1,7 @@
 import { Events, Message } from 'discord.js';
-import { prisma } from '../../services';
-import { Bot } from '../../structures/bot';
-import { Event } from '../../structures/event';
+import { prisma } from '../../services/index.js';
+import { Bot } from '../../structures/bot.js';
+import { Event } from '../../structures/event.js';
 
 export default new Event({
     name: Events.MessageCreate,

@@ -1,10 +1,4 @@
-import {
-    PrismaClientInitializationError,
-    PrismaClientKnownRequestError,
-    PrismaClientRustPanicError,
-    PrismaClientUnknownRequestError,
-    PrismaClientValidationError,
-} from '@prisma/client/runtime/library';
+import { Prisma } from '../generated/prisma/client.js';
 import {
     ActionRowBuilder,
     ButtonBuilder,
@@ -15,9 +9,9 @@ import {
     TextChannel,
 } from 'discord.js';
 import { Logger } from 'winston';
-import { Chizuru } from '../interfaces';
-import { Bot } from '../structures/bot';
-import { ApiConnectionError, LocateStreamerError, NonTextChannelError } from './errors';
+import { Chizuru } from '../interfaces/index.js';
+import { Bot } from '../structures/bot.js';
+import { ApiConnectionError, LocateStreamerError, NonTextChannelError } from './errors.js';
 
 export async function deferReply(interaction: CommandInteraction) {
     return await interaction.deferReply();
@@ -159,18 +153,18 @@ export async function generateErrorEmbed(err: Error, errorColor: number, logger:
         case LocateStreamerError:
             message = err.message;
             break;
-        case PrismaClientRustPanicError:
+        case Prisma.PrismaClientRustPanicError:
             message = 'A bad request was made against the database, please try again later.';
             logger.error(`PrismaClientRustPanicError: ${err}`);
             break;
-        case PrismaClientInitializationError:
+        case Prisma.PrismaClientInitializationError:
             message = 'Error connecting to the database, please try again later.';
             logger.error(`PrismaClientInitializationError: ${err}`);
             break;
 
-        case PrismaClientValidationError:
-        case PrismaClientUnknownRequestError:
-        case PrismaClientKnownRequestError:
+        case Prisma.PrismaClientValidationError:
+        case Prisma.PrismaClientUnknownRequestError:
+        case Prisma.PrismaClientKnownRequestError:
             message = 'A bad request was made against the database, please try again later.';
             logger.error(`PrismaClientValidationError: ${err}`);
             break;

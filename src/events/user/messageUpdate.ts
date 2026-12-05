@@ -1,9 +1,9 @@
-import { Guild } from '@prisma/client';
+import { Guild } from '../../generated/prisma/client.js';
 import { Events, Message } from 'discord.js';
-import { prisma } from '../../services';
-import { Bot } from '../../structures/bot';
-import { Event } from '../../structures/event';
-import { generateEmbed, sendEmbedToChannelArr } from '../../utils';
+import { prisma } from '../../services/index.js';
+import { Bot } from '../../structures/bot.js';
+import { Event } from '../../structures/event.js';
+import { generateEmbed, sendEmbedToChannelArr } from '../../utils/index.js';
 
 export default new Event({
     name: Events.MessageUpdate,

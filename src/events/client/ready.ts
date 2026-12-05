@@ -1,5 +1,5 @@
 import { Events } from 'discord.js';
-import { Event } from '../../structures/event';
+import { Event } from '../../structures/event.js';
 
 export default new Event({
     name: Events.ClientReady,

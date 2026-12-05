@@ -1,11 +1,10 @@
-import { Channel, StreamPlatform } from '@prisma/client';
-import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
+import { Channel, StreamPlatform, Prisma } from '../../generated/prisma/client.js';
 import { ApplicationCommandOptionType, EmbedBuilder, GuildTextBasedChannel } from 'discord.js';
-import { Chizuru } from '../../interfaces';
-import { prisma } from '../../services';
-import type { Bot } from '../../structures/bot';
-import { Command } from '../../structures/command';
-import { deferReply, generateEmbed, generateErrorEmbed, replyEmbed } from '../../utils';
+import { Chizuru } from '../../interfaces/index.js';
+import { prisma } from '../../services/index.js';
+import type { Bot } from '../../structures/bot.js';
+import { Command } from '../../structures/command.js';
+import { deferReply, generateEmbed, generateErrorEmbed, replyEmbed } from '../../utils/index.js';
 
 export default new Command({
     name: 'stream',
@@ -173,7 +172,7 @@ export default new Command({
                         color: client.colors.success,
                     });
                 } catch (err: any) {
-                    if (err instanceof PrismaClientKnownRequestError) {
+                    if (err instanceof Prisma.PrismaClientKnownRequestError) {
                         embed = generateEmbed({
                             msg: `You weren't following ${username} on ${platform} in <#${channel.id}>.`,
                             color: client.colors.success,

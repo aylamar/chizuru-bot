@@ -5,8 +5,8 @@ import {
     ChatInputCommandInteraction,
     PermissionsString,
 } from 'discord.js';
-import { Chizuru } from '../interfaces';
-import { Bot } from './bot';
+import { Chizuru } from '../interfaces/index.js';
+import { Bot } from './bot.js';
 
 export class Command implements ChatInputApplicationCommandData {
     name: string;

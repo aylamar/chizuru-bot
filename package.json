@@ -3,29 +3,30 @@
   "version": "2.2.0",
   "description": "",
   "main": "app.js",
+  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node build/app.js",
+    "start": "node --env-file-if-exists=.env build/app.js",
     "dev": "npm run build && npm run start"
   },
   "keywords": [],
   "author": "aylamar",
   "license": "MIT",
   "dependencies": {
-    "@prisma/client": "^6.3.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "anilist-node": "^1.14.1",
     "discord.js": "^14.18.0",
-    "dotenv": "^16.4.7",
-    "ffmpeg": "^0.0.4",
-    "ffmpeg-static": "^5.2.0",
-    "node-fetch": "^2.7.0",
     "winston": "^3.17.0"
   },
   "devDependencies": {
-    "@types/node": "^22.13.4",
-    "@types/node-fetch": "^2.6.12",
+    "@types/node": "^26.6.11",
     "prettier": "^3.5.1",
-    "prisma": "^6.3.1",
-    "typescript": "^5.7.3"
+    "prisma": "^7.10.1",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "@prisma/engines": false,
+    "prisma": false
   }
 }

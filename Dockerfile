@@ -1,5 +1,5 @@
 # Use the official Node.js image as the base image
-FROM node:22-alpine3.21
+FROM node:26-alpine3.25
 
 # Set the working directory
 WORKDIR /usr/src/app

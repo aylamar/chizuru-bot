@@ -31,7 +31,7 @@ export default class Twitch {
         let headers = await this.getHeaders();
         try {
             res = await this.makeRequest(`${this.baseUrl}/search/channels?query=${streamer}`, 'GET', headers);
-            parsedRes = await res.json();
+            parsedRes = (await res.json()) as twitchChannelRequest;
         } catch (err) {
             this.logger.error(`Encounter error while calling twitch API  for ${streamer}, ${err}`, { label: 'twitch' });
             throw new ApiConnectionError(
@@ -69,7 +69,7 @@ export default class Twitch {
                 'GET',
                 headers
             );
-            parsedRes = await res.json();
+            parsedRes = (await res.json()) as twitchChannelsRequest;
         } catch (err) {
             this.logger.error(`Encounter error while calling twitch API for ${streamers.join(', ')}\n${err}`, {
                 label: 'twitch',
@@ -105,7 +105,7 @@ export default class Twitch {
             });
             throw new ApiConnectionError(`Unable to fetch profile for ${streamer}`);
         }
-        parsedRes = await res.json();
+        parsedRes = (await res.json()) as twitchStreamRequest;
         const data: rawStreamData[] = parsedRes.data;
         if (!data) throw new LocateStreamerError(`Unable to find stream for ${streamer}`);
 
@@ -137,7 +137,7 @@ export default class Twitch {
         } catch (err) {
             throw new ApiConnectionError(`Unable to fetch profile for ${streams.join(', ')}`);
         }
-        parsedRes = await res.json();
+        parsedRes = (await res.json()) as twitchStreamRequest;
         const data: rawStreamData[] | undefined = parsedRes.data;
         if (!data) throw new LocateStreamerError(`No data returned while checking Twitch streams ${streams}`);
 

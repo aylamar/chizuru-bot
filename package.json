@@ -17,12 +17,11 @@
     "@prisma/client": "^7.10.1",
     "anilist-node": "^1.14.1",
     "discord.js": "^14.18.0",
-    "node-fetch": "^2.7.0",
+    "node-fetch": "^3.3.2",
     "winston": "^3.17.0"
   },
   "devDependencies": {
-    "@types/node": "^22.13.4",
-    "@types/node-fetch": "^2.6.12",
+    "@types/node": "^26.6.11",
     "prettier": "^3.5.1",
     "prisma": "^7.10.1",
     "typescript": "^7.0.2"

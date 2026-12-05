@@ -21,6 +21,15 @@
 6. Run `npm run build` to build the bot.
 7. Run `npm run start` to launch the bot.
 
+### Privileged Intents
+
+Some features need privileged intents, which you can enable in the [Discord Developer Portal](https://discord.com/developers/applications) under **Bot > Privileged Gateway Intents**. The bot still starts without them, but logs a warning at startup and runs without these features:
+
+| Intent | Features that need it |
+|---|---|
+| Message Content | Word and file type filters, message text and attachments in deleted message logs, edited message logs, message text and images on the starboard |
+| Server Members | Removing members from a server in the database when they leave |
+
 ## Configuration
 
 To configure this bot, create a file named `.env` in the root directory of the bot's files and use the following as a baseline.

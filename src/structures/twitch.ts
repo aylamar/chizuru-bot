@@ -1,4 +1,3 @@
-import fetch, { Response } from 'node-fetch';
 import type { Logger } from 'winston';
 import type { Chizuru } from '../interfaces/index.js';
 import { ApiConnectionError, LocateStreamerError } from '../utils/index.js';

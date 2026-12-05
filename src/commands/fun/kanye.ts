@@ -1,4 +1,3 @@
-// import fetch, { Response } from 'node-fetch';
 // import { Chizuru } from '../../interfaces/index.js';
 // import { Command } from '../../structures/command.js';
 // import { generateEmbed, generateErrorEmbed, replyEmbed } from '../../utils/index.js';

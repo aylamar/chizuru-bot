@@ -17,7 +17,6 @@
     "@prisma/client": "^7.10.1",
     "anilist-node": "^1.14.1",
     "discord.js": "^14.18.0",
-    "node-fetch": "^3.3.2",
     "winston": "^3.17.0"
   },
   "devDependencies": {

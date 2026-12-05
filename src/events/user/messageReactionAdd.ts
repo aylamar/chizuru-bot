@@ -1,6 +1,6 @@
 import { Events, MessageReaction, PartialMessageReaction } from 'discord.js';
-import { Bot } from '../../structures/bot';
-import { Event } from '../../structures/event';
+import { Bot } from '../../structures/bot.js';
+import { Event } from '../../structures/event.js';
 
 export default new Event({
     name: Events.MessageReactionAdd,

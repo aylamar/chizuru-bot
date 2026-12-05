@@ -3,6 +3,7 @@
   "version": "2.2.0",
   "description": "",
   "main": "app.js",
+  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node build/app.js",

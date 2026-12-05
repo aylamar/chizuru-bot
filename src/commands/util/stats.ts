@@ -1,9 +1,9 @@
 import { ApplicationCommandOptionType, ChatInputCommandInteraction, EmbedBuilder, Guild } from 'discord.js';
-import { Chizuru } from '../../interfaces';
-import { prisma } from '../../services';
-import { Bot } from '../../structures/bot';
-import { Command } from '../../structures/command';
-import { deferReply, generateEmbed, replyEmbed } from '../../utils';
+import { Chizuru } from '../../interfaces/index.js';
+import { prisma } from '../../services/index.js';
+import { Bot } from '../../structures/bot.js';
+import { Command } from '../../structures/command.js';
+import { deferReply, generateEmbed, replyEmbed } from '../../utils/index.js';
 
 export default new Command({
     name: 'stats',

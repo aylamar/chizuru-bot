@@ -9,15 +9,16 @@ import {
     GuildResolvable,
     Partials,
 } from 'discord.js';
+import { pathToFileURL } from 'node:url';
 import type { Logger } from 'winston';
-import { Chizuru } from '../interfaces';
-import { getLogger } from '../services';
-import { getFiles } from '../utils';
-import { CommandArgs } from './command';
-import { Event } from './event';
-import { Starboard } from './starboard';
-import { Streams } from './stream';
-import Twitch from './twitch';
+import { Chizuru } from '../interfaces/index.js';
+import { getLogger } from '../services/index.js';
+import { getFiles } from '../utils/index.js';
+import { CommandArgs } from './command.js';
+import { Event } from './event.js';
+import { Starboard } from './starboard.js';
+import { Streams } from './stream.js';
+import Twitch from './twitch.js';
 
 export class Bot extends Client<true> {
     public logger: Logger;
@@ -136,10 +137,11 @@ export class Bot extends Client<true> {
 
     private async loadEvents() {
         let start = process.hrtime.bigint();
-        const events = await getFiles(`${__dirname}/../events`);
+        const events = await getFiles(`${import.meta.dirname}/../events`);
         let eventCount = 0;
         for (const file of events) {
-            const eventImport: any = await import(file);
+            // ESM import() needs a file:// URL; a bare Windows path (D:\...) is rejected
+            const eventImport: any = await import(pathToFileURL(file).href);
             let event: Event;
             event = eventImport.default as Event;
             this.events.set(event.name, event);
@@ -155,14 +157,19 @@ export class Bot extends Client<true> {
 
     private async loadCommands() {
         let start = process.hrtime.bigint();
-        const commandFiles = await getFiles(`${__dirname}/../commands`);
+        const commandFiles = await getFiles(`${import.meta.dirname}/../commands`);
         let commandCount = 0;
         for (const file of commandFiles) {
             // skip sub commands
             if (file.includes('subCommand')) continue;
 
-            const commandImport: any = await import(file);
-            const command: CommandArgs = commandImport.default;
+            const commandImport: any = await import(pathToFileURL(file).href);
+            const command: CommandArgs | undefined = commandImport.default;
+            // skip files without a default-exported command (e.g. fully commented-out commands)
+            if (!command?.name) {
+                this.logger.debug(`Skipping ${file}, no command exported`);
+                continue;
+            }
             this.commands.set(command.name, command);
             this.logger.debug(`Loaded command /${command.name}`);
             commandCount++;

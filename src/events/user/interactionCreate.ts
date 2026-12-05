@@ -1,7 +1,7 @@
 import { Channel, Events, Interaction } from 'discord.js';
-import { Bot } from '../../structures/bot';
-import { Event } from '../../structures/event';
-import { replyMessage } from '../../utils';
+import { Bot } from '../../structures/bot.js';
+import { Event } from '../../structures/event.js';
+import { replyMessage } from '../../utils/index.js';
 
 export default new Event({
     name: Events.InteractionCreate,

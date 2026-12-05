@@ -1,6 +1,6 @@
 import { AnimeEntry, MangaEntry, MediaSearchEntry } from 'anilist-node';
 import { CommandInteraction, TextChannel } from 'discord.js';
-import { generateEmbed, replyMessage } from './messages';
+import { generateEmbed, replyMessage } from './messages.js';
 
 export async function generateAnilistEmbed(entry: AnimeEntry | MangaEntry, type: string, color: number) {
     let genre = entry.genres.join(', ');

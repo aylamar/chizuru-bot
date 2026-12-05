@@ -1,12 +1,12 @@
 import { Streamer } from '@prisma/client';
 import { EmbedBuilder, TextChannel } from 'discord.js';
 import { Logger } from 'winston';
-import type { Chizuru } from '../interfaces';
-import { prisma } from '../services';
-import { generateEmbed, sendEmbed } from '../utils';
-import { NoStreamerError } from '../utils/errors';
-import { Bot } from './bot';
-import Twitch from './twitch';
+import type { Chizuru } from '../interfaces/index.js';
+import { prisma } from '../services/index.js';
+import { generateEmbed, sendEmbed } from '../utils/index.js';
+import { NoStreamerError } from '../utils/errors.js';
+import { Bot } from './bot.js';
+import Twitch from './twitch.js';
 
 export class Streams {
     private logger: Logger;

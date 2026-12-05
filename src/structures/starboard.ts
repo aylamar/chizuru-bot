@@ -1,8 +1,8 @@
 import { EmbedBuilder, Message, MessageReaction, TextChannel } from 'discord.js';
 import { Logger } from 'winston';
-import { prisma } from '../services';
-import { generateEmbed } from '../utils';
-import { Bot } from './bot';
+import { prisma } from '../services/index.js';
+import { generateEmbed } from '../utils/index.js';
+import { Bot } from './bot.js';
 
 export class Starboard {
     private logger: Logger;

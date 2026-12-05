@@ -1,7 +1,7 @@
 import fetch, { Response } from 'node-fetch';
 import type { Logger } from 'winston';
-import type { Chizuru } from '../interfaces';
-import { ApiConnectionError, LocateStreamerError } from '../utils';
+import type { Chizuru } from '../interfaces/index.js';
+import { ApiConnectionError, LocateStreamerError } from '../utils/index.js';
 
 export default class Twitch {
     private readonly clientId: string;

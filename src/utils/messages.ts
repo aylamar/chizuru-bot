@@ -15,9 +15,9 @@ import {
     TextChannel,
 } from 'discord.js';
 import { Logger } from 'winston';
-import { Chizuru } from '../interfaces';
-import { Bot } from '../structures/bot';
-import { ApiConnectionError, LocateStreamerError, NonTextChannelError } from './errors';
+import { Chizuru } from '../interfaces/index.js';
+import { Bot } from '../structures/bot.js';
+import { ApiConnectionError, LocateStreamerError, NonTextChannelError } from './errors.js';
 
 export async function deferReply(interaction: CommandInteraction) {
     return await interaction.deferReply();

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-* [Node.js](https://nodejs.org/en/) v16.14.0 or newer
+* [Node.js](https://nodejs.org/en/) v22.12.0 or newer
 * [Postgres](https://www.postgresql.org/) v14 or newer
     * [DigitalOcean](https://www.digitalocean.com/) has a great tutorial on how to set up a Postgres database [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-20-04).
     * [DigitalOcean](https://www.digitalocean.com/products/managed-databases-postgresql/) also offers managed Postgres databases.
@@ -17,7 +17,7 @@
 2. Navigate to where you extracted the folder in command prompt or terminal and run `npm i` to install the dependencies.
 3. Rename `.default.env` to `.env`.
 4. Fill out the `.env` file.
-5. run `npx prisma db push` to generate the database schema.
+5. run `npx prisma db push` to generate the database schema, then `npx prisma generate` to generate the Prisma client.
 6. Run `npm run build` to build the bot.
 7. Run `npm run start` to launch the bot.
 

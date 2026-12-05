@@ -1,10 +1,4 @@
-import {
-    PrismaClientInitializationError,
-    PrismaClientKnownRequestError,
-    PrismaClientRustPanicError,
-    PrismaClientUnknownRequestError,
-    PrismaClientValidationError,
-} from '@prisma/client/runtime/library';
+import { Prisma } from '@prisma/client';
 import {
     ActionRowBuilder,
     ButtonBuilder,
@@ -159,18 +153,18 @@ export async function generateErrorEmbed(err: Error, errorColor: number, logger:
         case LocateStreamerError:
             message = err.message;
             break;
-        case PrismaClientRustPanicError:
+        case Prisma.PrismaClientRustPanicError:
             message = 'A bad request was made against the database, please try again later.';
             logger.error(`PrismaClientRustPanicError: ${err}`);
             break;
-        case PrismaClientInitializationError:
+        case Prisma.PrismaClientInitializationError:
             message = 'Error connecting to the database, please try again later.';
             logger.error(`PrismaClientInitializationError: ${err}`);
             break;
 
-        case PrismaClientValidationError:
-        case PrismaClientUnknownRequestError:
-        case PrismaClientKnownRequestError:
+        case Prisma.PrismaClientValidationError:
+        case Prisma.PrismaClientUnknownRequestError:
+        case Prisma.PrismaClientKnownRequestError:
             message = 'A bad request was made against the database, please try again later.';
             logger.error(`PrismaClientValidationError: ${err}`);
             break;
